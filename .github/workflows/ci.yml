@@ -41,7 +41,7 @@ jobs:
     - name: Build the bundle
       run: ./tools/build-bundle.sh --platform linux --out build/bundle-linux
     - name: Tests (no game data needed)
-      run: meson test -C build-bundle-linux --suite controller --print-errorlogs
+      run: meson test -C build-bundle-linux --suite controller --suite audio --print-errorlogs
     - uses: actions/upload-artifact@v4
       with:
         name: sdlpop2-linux-x86_64
