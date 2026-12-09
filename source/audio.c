@@ -111,7 +111,7 @@ static snd_res *res_add(uint16_t id, const uint8_t *p, uint32_t n)
 static snd_res *res_get(uint16_t id)
 {
 	for (int i = 0; i < ncache; i++) if (cache[i]->id == id) return cache[i];
-	for (int f = nfiles - 1; f >= 0; f--) { uint16_t n; const uint8_t *p = dat_find(&files[f], "DNS", id, &n); if (p) return res_add(id, p, n); }   /* newest file first */
+	for (int f = nfiles - 1; f >= 0; f--) { uint16_t n; const uint8_t *p = dat_find(&files[f], "DNS", id, &n); if (p) return res_add(id, p, (uint32_t)n + 1); }   /* newest file first; dat_find reports the body size one byte short */
 	return NULL;
 }
 

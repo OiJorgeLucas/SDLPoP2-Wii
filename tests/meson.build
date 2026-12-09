@@ -46,6 +46,13 @@ seqtest = executable('seqtest',
   c_args : commonCompileArgs,
   include_directories : include_directories('../source'),
 )
+# DAT sound resources and their PCM playback (synthetic data, no game files needed)
+audiodattest = executable('audiodattest',
+  'audiodattest.c',
+  c_args : commonCompileArgs,
+  dependencies : [ sdlpop2Dependency ],
+)
+test('audiodattest', audiodattest, suite : [ 'audio' ])
 endif
 
 # The core round trips (needs the game files)
